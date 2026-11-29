@@ -37,7 +37,7 @@ tail1=0;
 maxpos=length(Model.centerpoints);
 currentpos=2;
 tailDiam=0.5;
-while(diamInch(currentpos)<tailDiam && currentpos<=maxpos)
+while(currentpos<maxpos && diamInch(currentpos)<tailDiam)
     tmp=sqrt(sum((Model.centerpoints(currentpos,:)- Model.centerpoints(currentpos-1,:)).^2));
     tail1=tail1+ tmp*Model.CalibFactor;
     currentpos=currentpos+1;
@@ -45,7 +45,7 @@ end
 p1=Model.centerpoints(currentpos,:);
 currentpos=maxpos-1;
 tail2=0;
-while(diamInch(currentpos)<tailDiam && currentpos>1)
+while(currentpos>1 && diamInch(currentpos)<tailDiam)
     tmp=sqrt(sum((Model.centerpoints(currentpos+1,:)-Model.centerpoints(currentpos,:)).^2));
     tail2=tail2+ tmp*Model.CalibFactor;
     currentpos=currentpos-1;

@@ -66,7 +66,7 @@ for j=1:length(dirinfo)
                         
             
             %for first iteration initialize tables
-            if j==1 && i==1
+            if ~exist('diamTable','var')
                 diamTable=diam;
                 stdRadiiTable=stdRad;
             else
@@ -87,10 +87,10 @@ for j=1:length(dirinfo)
 end
 
 %%%add diameters and roundness across crossection to dataTable
-for i=1:length(Model.diameters_of_cross_section)
+for i=1:width(diamTable)-1
     diamTable.Properties.VariableNames{i}=['diameter',num2str(i)];
 end
-for i=1:length(Model.std_radius)
+for i=1:width(stdRadiiTable)-1
     stdRadiiTable.Properties.VariableNames{i}=['sdRad',num2str(i)];
 end
 tmp=dataTable;
